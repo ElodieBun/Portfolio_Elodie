@@ -1,0 +1,1149 @@
+/* ==========================================================================
+   PORTFOLIO STYLE APPLE — FEUILLE DE STYLE ÉPURÉE & MODERNE
+   Astuce : Modifiez les variables dans ":root" pour ajuster facilement
+   les couleurs principales du site.
+   ========================================================================== */
+
+:root {
+  /* Palette MODE JOUR (inspirée d'Apple.com) */
+  --bg-white: #ffffff;
+  --bg-light: #f5f5f7;          /* Gris très doux signature Apple */
+  --bg-card: #ffffff;
+  --bg-skill-card: #f5f5f7;
+  --bg-tag: #ffffff;
+  --bg-dark: #1d1d1f;           /* Noir titane doux pour la carte IA */
+  --nav-bg: rgba(255, 255, 255, 0.78);
+  --avatar-bg: linear-gradient(180deg, #f9f9fb 0%, #ebebf0 100%);
+  --avatar-border: #ffffff;
+
+  /* Textes */
+  --text-main: #1d1d1f;         /* Contraste optimal sans agressivité */
+  --text-muted: #6e6e73;        /* Gris Apple pour les sous-titres */
+  --text-list: #424245;
+  --pipe-color: #d2d2d7;
+
+  /* Couleurs d'accent */
+  --apple-blue: #0071e3;
+  --apple-blue-hover: #0077ed;
+  --border-light: rgba(0, 0, 0, 0.08);
+  --border-card: rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover: 0 18px 40px rgba(0, 0, 0, 0.08);
+
+  /* Dégradé doux façon Apple Intelligence */
+  --ai-gradient: linear-gradient(90deg, #0071e3 0%, #7b61ff 48%, #e64980 78%, #ff8c42 100%);
+
+  /* Police système Apple (SF Pro) avec Inter en secours sur Windows */
+  --font-main: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+
+  /* Hauteur de la barre de navigation fixe */
+  --nav-height: 54px;
+}
+
+/* ==========================================================================
+   PALETTE MODE NUIT (activée quand script.js ajoute la classe "dark-mode")
+   ========================================================================== */
+body.dark-mode {
+  --bg-white: #000000;          /* Noir OLED pur Apple */
+  --bg-light: #111113;          /* Gris nocturne doux pour alterner les sections */
+  --bg-card: #1d1d1f;           /* Cartes gris sidéral Apple */
+  --bg-skill-card: #1d1d1f;
+  --bg-tag: #2c2c2e;
+  --bg-dark: #161619;
+  --nav-bg: rgba(22, 22, 23, 0.78);
+  --avatar-bg: linear-gradient(180deg, #2c2c2e 0%, #1d1d1f 100%);
+  --avatar-border: #000000;
+
+  --text-main: #f5f5f7;
+  --text-muted: #a1a1a6;
+  --text-list: #d2d2d7;
+  --pipe-color: #424245;
+
+  --apple-blue: #2997ff;        /* Bleu officiel Apple en mode sombre */
+  --apple-blue-hover: #47a6ff;
+  --border-light: rgba(255, 255, 255, 0.12);
+  --border-card: rgba(255, 255, 255, 0.09);
+  --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover: 0 20px 44px rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================================================
+   1. RÉINITIALISATION & BASE
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-white);
+  color: var(--text-main);
+  font-family: var(--font-main);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.container {
+  width: 90%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.text-dark {
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   2. BARRE DE NAVIGATION FIXE (EFFET VERRE DÉPOLI APPLE)
+   ========================================================================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: var(--nav-height);
+  z-index: 100;
+  background: var(--nav-bg);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--border-light);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.navbar-content {
+  min-height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.5rem 0;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   INTERRUPTEUR JOUR / NUIT (PETITE ENCOCHE STYLE iOS / macOS)
+   ========================================================================== */
+.theme-toggle {
+  position: relative;
+  width: 56px;
+  height: 30px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border-light);
+  background: #e5e5ea;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+body.dark-mode .theme-toggle {
+  background: #2c2c2e;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.toggle-icon {
+  width: 14px;
+  height: 14px;
+  z-index: 1;
+  transition: opacity 0.25s ease, color 0.25s ease;
+}
+
+.icon-sun {
+  color: #f59e0b;
+}
+
+.icon-moon {
+  color: #8e8e93;
+}
+
+body.dark-mode .icon-sun {
+  color: #8e8e93;
+}
+
+body.dark-mode .icon-moon {
+  color: #60a5fa;
+}
+
+/* Pastille blanche/sombre qui coulisse d'un côté à l'autre */
+.toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+}
+
+/* En mode nuit, la pastille glisse vers la droite */
+body.dark-mode .toggle-thumb {
+  transform: translateX(26px);
+  background: #1d1d1f;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================================================
+   3. SECTION ACCUEIL (HERO)
+   ========================================================================== */
+.hero {
+  padding-top: calc(var(--nav-height) + 5.5rem);
+  padding-bottom: 6.5rem;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(123, 97, 255, 0.08), transparent 45%),
+    radial-gradient(circle at 80% 20%, rgba(0, 113, 227, 0.06), transparent 40%),
+    var(--bg-white);
+}
+
+.hero-content {
+  text-align: center;
+  max-width: 780px;
+}
+
+/* Cadre épuré style Apple pour l'avatar 3D (non détouré, sans bordure multicolore) */
+.avatar-showcase {
+  width: 210px;
+  height: 278px;
+  margin: 0 auto 2rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+}
+
+.avatar-showcase:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: #ececef;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-full-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Sur-titre discret */
+.eyebrow {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: -0.01em;
+  margin-bottom: 0.75rem;
+}
+
+/* Grand titre principal Apple */
+.hero-title {
+  font-size: clamp(2rem, 4.4vw, 3.3rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+  margin-bottom: 1.5rem;
+  color: var(--text-main);
+}
+
+.hero-name {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.hero-role {
+  display: block;
+  font-size: clamp(1.25rem, 2.5vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.title-pipe {
+  color: var(--pipe-color);
+  font-weight: 400;
+  margin: 0 0.25rem;
+}
+
+/* Dégradé subtil façon Apple Intelligence */
+.gradient-text {
+  background: var(--ai-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-bio {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 650px;
+  margin: 0 auto 1.75rem;
+}
+
+.hero-bio strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* Pastilles épurées pour le parcours international */
+.travel-pills {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 2.5rem;
+}
+
+.pill {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-main);
+  background: var(--bg-light);
+  padding: 0.42rem 0.95rem;
+  border-radius: 980px;
+  border: 1px solid var(--border-card);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+/* Boutons d'action */
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+}
+
+.btn-primary {
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #ffffff;
+  background: var(--apple-blue);
+  text-decoration: none;
+  padding: 0.85rem 1.8rem;
+  border-radius: 980px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background: var(--apple-blue-hover);
+  transform: scale(1.02);
+}
+
+.btn-link {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--apple-blue);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.btn-link:hover,
+.btn-link:focus-visible {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   4. SECTIONS & EN-TÊTES
+   ========================================================================== */
+.section {
+  padding: 6rem 0;
+  background: var(--bg-white);
+  transition: background-color 0.35s ease;
+}
+
+/* Alternance blanc pur / gris Apple très doux entre les sections */
+.section-alt {
+  background: var(--bg-light);
+}
+
+.section-header {
+  margin-bottom: 3rem;
+  max-width: 680px;
+}
+
+.section-title {
+  font-size: clamp(2rem, 3.8vw, 2.85rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  margin-bottom: 0.75rem;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   5. SECTION EXPÉRIENCES — CARTES BENTO APPLE
+   ========================================================================== */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 1.5rem;
+}
+
+.bento-card {
+  background: var(--bg-card);
+  border-radius: 26px;
+  padding: 2rem;
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Cartes Expériences cliquables (avec bouton "+" style Apple Bento) */
+.card-clickable {
+  position: relative;
+  cursor: pointer;
+}
+
+.expand-badge {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg-light);
+  color: var(--text-main);
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.card-clickable:hover .expand-badge,
+.card-clickable:focus-visible .expand-badge {
+  background: var(--apple-blue);
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+.card-cta {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 1.35rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--apple-blue);
+  transition: transform 0.2s ease;
+}
+
+.card-clickable:hover .card-cta {
+  text-decoration: underline;
+}
+
+/* Pastille d'icône minimaliste façon SF Symbols */
+.card-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.35rem;
+}
+
+.card-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.icon-blue {
+  background: rgba(0, 113, 227, 0.12);
+  color: var(--apple-blue);
+}
+
+.icon-green {
+  background: rgba(48, 209, 88, 0.14);
+  color: #248a3d;
+}
+
+body.dark-mode .icon-green {
+  color: #30d158;
+}
+
+.icon-ai {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.card-kicker {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.card-title {
+  font-size: 1.32rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+  margin-bottom: 0.75rem;
+}
+
+.card-desc {
+  font-size: 0.96rem;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+/* Liste sobre et très lisible */
+.clean-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.clean-list li {
+  position: relative;
+  padding-left: 1.15rem;
+  font-size: 0.95rem;
+  color: var(--text-list);
+}
+
+.clean-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.58rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--apple-blue);
+}
+
+/* Carte 3 sombre façon "Apple Pro" pour le projet IA en construction */
+.bento-card-dark {
+  background: var(--bg-dark);
+  color: #f5f5f7;
+  justify-content: space-between;
+}
+
+/* En mode nuit, un léger halo bleu/violet distingue la carte Projet IA */
+body.dark-mode .bento-card-dark {
+  background: linear-gradient(145deg, #1b1b22 0%, #141418 100%);
+  border-color: rgba(123, 97, 255, 0.32);
+}
+
+.bento-card-dark .card-desc,
+.bento-card-dark .kicker-light {
+  color: #a1a1a6;
+}
+
+/* Barre de chargement élégante Apple Intelligence */
+.apple-loader {
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.loader-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #f5f5f7;
+  margin-bottom: 0.6rem;
+}
+
+.loader-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+  margin-bottom: 0.65rem;
+}
+
+.loader-bar {
+  width: 68%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ai-gradient);
+  position: relative;
+  overflow: hidden;
+}
+
+.loader-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: apple-shimmer 2.4s ease-in-out infinite;
+}
+
+@keyframes apple-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+.loader-caption {
+  font-size: 0.82rem;
+  color: #a1a1a6;
+}
+
+/* ==========================================================================
+   6. SECTION COMPÉTENCES (GRILLE BENTO 4 BLOCS + BANDEAU JUSTIFICATIFS)
+   ========================================================================== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.skill-card {
+  background: var(--bg-skill-card);
+  border-radius: 24px;
+  padding: 1.85rem;
+  border: 1px solid var(--border-card);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+}
+
+.skill-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot-blue   { background: #0071e3; }
+.dot-purple { background: #7b61ff; }
+.dot-pink   { background: #e64980; }
+.dot-green  { background: #28a745; }
+
+.skill-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.tag-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.tag {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-main);
+  background: var(--bg-tag);
+  padding: 0.45rem 0.9rem;
+  border-radius: 980px;
+  border: 1px solid var(--border-card);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.35s ease;
+}
+
+.tag:hover {
+  border-color: var(--apple-blue);
+  color: var(--apple-blue);
+}
+
+/* Encadré cliquable des justificatifs & certifications */
+.proof-box {
+  margin-top: 2rem;
+  padding: 1.35rem 1.6rem;
+  border-radius: 22px;
+  background: var(--bg-skill-card);
+  border: 1px solid var(--border-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.proof-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.proof-sub {
+  display: inline-block;
+  margin-left: 0.35rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.proof-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.proof-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--apple-blue);
+  background: var(--bg-tag);
+  text-decoration: none;
+  padding: 0.45rem 0.95rem;
+  border-radius: 980px;
+  border: 1px solid var(--border-card);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.proof-link:hover,
+.proof-link:focus-visible {
+  border-color: var(--apple-blue);
+  transform: translateY(-1px);
+}
+
+.proof-box strong {
+  color: var(--text-main);
+}
+
+.proof-check {
+  width: 22px;
+  height: 22px;
+  color: var(--apple-blue);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   7. SECTION PROJET PROFESSIONNEL (2 COLONNES)
+   ========================================================================== */
+.project-intro-card {
+  margin-bottom: 1.5rem;
+  padding: 2rem 2.25rem;
+}
+
+.project-intro-text {
+  font-size: 1.06rem;
+  line-height: 1.7;
+  color: var(--text-list);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.project-card {
+  padding: 2.25rem;
+}
+
+.project-body {
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: var(--text-list);
+}
+
+.kicker-blue {
+  color: var(--apple-blue);
+}
+
+.kicker-purple {
+  color: #7b61ff;
+}
+
+.project-card .clean-list strong {
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   8. PIED DE PAGE MINIMALISTE
+   ========================================================================== */
+.footer {
+  background: var(--bg-white);
+  border-top: 1px solid var(--border-light);
+  padding: 2rem 0;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   8B. FICHES AGRANDIES DES EXPÉRIENCES (MODALES STYLE APPLE)
+   ========================================================================== */
+body.modal-open {
+  overflow: hidden;
+}
+
+.exp-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.exp-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.exp-modal-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  max-height: 88vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border-radius: 30px;
+  padding: 2.5rem;
+  border: 1px solid var(--border-card);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.28);
+  transform: scale(0.93) translateY(18px);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
+}
+
+.exp-modal.open .exp-modal-dialog {
+  transform: scale(1) translateY(0);
+}
+
+/* Bouton fermer rond en haut à droite */
+.modal-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-light);
+  color: var(--text-main);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.modal-close:hover,
+.modal-close:focus-visible {
+  background: var(--apple-blue);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.modal-header {
+  margin-bottom: 1.75rem;
+  padding-right: 2.5rem;
+}
+
+.modal-meta {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--apple-blue);
+  margin-bottom: 0.45rem;
+}
+
+.modal-title {
+  font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.65rem;
+}
+
+.modal-block p,
+.modal-analysis p {
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: var(--text-list);
+}
+
+.modal-subtitle {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-main);
+  margin-bottom: 0.65rem;
+}
+
+.modal-list {
+  margin-top: 0.9rem;
+  gap: 0.85rem;
+}
+
+.modal-list strong {
+  color: var(--text-main);
+}
+
+/* Petites cartes de résultats clés (chiffres mis en avant) */
+.modal-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.kpi-box {
+  background: var(--bg-light);
+  border: 1px solid var(--border-card);
+  border-radius: 18px;
+  padding: 1.15rem 1.25rem;
+}
+
+.kpi-value {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--apple-blue);
+  margin-bottom: 0.35rem;
+}
+
+.kpi-box p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Encadré dédié à "Mon analyse" */
+.modal-analysis {
+  background: var(--bg-light);
+  border-left: 4px solid var(--apple-blue);
+  border-radius: 16px;
+  padding: 1.35rem 1.5rem;
+}
+
+.modal-doc-action {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* ==========================================================================
+   9. ANIMATION D'APPARITION AU SCROLL (pilotée par script.js)
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .loader-bar::after {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   10. RESPONSIVE (TABLETTES & MOBILES)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .skills-grid,
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar-content {
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.65rem 0;
+  }
+
+  .nav-right {
+    justify-content: center;
+    gap: 0.85rem;
+  }
+
+  .nav-links {
+    gap: 0.9rem;
+    justify-content: center;
+  }
+
+  .hero {
+    padding-top: 8.5rem;
+    padding-bottom: 4rem;
+  }
+
+  .avatar-showcase {
+    width: 176px;
+    height: 234px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-bio {
+    font-size: 1rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .btn-primary {
+    width: 100%;
+    max-width: 280px;
+    text-align: center;
+  }
+
+  .section {
+    padding: 3.75rem 0;
+  }
+
+  .bento-card,
+  .skill-card,
+  .project-card,
+  .project-intro-card {
+    padding: 1.5rem;
+    border-radius: 22px;
+  }
+
+  .proof-box {
+    align-items: flex-start;
+    padding: 1rem 1.15rem;
+  }
+
+  .exp-modal {
+    padding: 0.75rem;
+  }
+
+  .exp-modal-dialog {
+    padding: 1.5rem;
+    border-radius: 22px;
+    max-height: 90vh;
+  }
+
+  .modal-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 440px) {
+  .title-pipe {
+    display: none;
+  }
+
+  .gradient-text {
+    display: block;
+    margin-top: 0.15rem;
+  }
+}

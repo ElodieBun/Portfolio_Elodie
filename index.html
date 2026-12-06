@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elodie BUN — Étudiante Ingénieure IA &amp; Data</title>
+  <meta name="description" content="Portfolio d'Elodie BUN — Étudiante Ingénieure IA & Data à l'ESAIP.">
+
+  <!-- Police Inter via Google Fonts (très proche de SF Pro d'Apple sur Windows) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lien vers notre feuille de style CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- =========================================================
+       BARRE DE NAVIGATION FIXE (VERRE DÉPOLI STYLE APPLE)
+       ========================================================= -->
+  <header class="navbar">
+    <div class="container navbar-content">
+      <a href="#accueil" class="logo">Elodie BUN</a>
+
+      <div class="nav-right">
+        <nav aria-label="Navigation principale">
+          <ul class="nav-links">
+            <li><a href="#accueil" class="nav-link">Accueil</a></li>
+            <li><a href="#experiences" class="nav-link">Expériences</a></li>
+            <li><a href="#competences" class="nav-link">Compétences</a></li>
+            <li><a href="#projet-pro" class="nav-link">Projet Pro</a></li>
+          </ul>
+        </nav>
+
+        <!-- Petite encoche / interrupteur style iOS pour basculer entre Jour et Nuit -->
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Passer en mode nuit"
+          aria-pressed="false" title="Changer de thème (Jour / Nuit)">
+          <!-- Icône Soleil (Jour) -->
+          <svg class="toggle-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <!-- Icône Lune (Nuit) -->
+          <svg class="toggle-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+          <!-- Petite pastille ronde qui coulisse -->
+          <span class="toggle-thumb" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =========================================================
+         SECTION 1 : ACCUEIL (HERO ÉPURÉ STYLE APPLE)
+         ========================================================= -->
+    <section id="accueil" class="hero">
+      <div class="container hero-content reveal">
+
+        <!-- Avatar 3D style Apple dans son cadre épuré (non détouré) -->
+        <div class="avatar-showcase">
+          <!-- ASTUCE POUR MODIFIER :
+               Pour changer d'image plus tard, remplacez simplement
+               "images/memoji-avatar.jpg" par le nom de votre photo.
+          -->
+          <div class="avatar-inner">
+            <img src="images/memoji-avatar.jpg"
+              alt="Avatar 3D style Apple Memoji : jeune femme cheveux mi-longs dégradés ondulés, lunettes rectangulaires arrondies, pull en maille, jean bleu baggy et baskets blanches"
+              class="avatar-full-img">
+          </div>
+        </div>
+
+        <!-- Petit sur-titre discret -->
+        <p class="eyebrow">Carnet de compétences · ESAIP · IA &amp; Data</p>
+
+        <!-- Grand titre typographique façon Keynote Apple -->
+        <h1 class="hero-title">
+          <span class="hero-name">Elodie BUN</span>
+          <span class="hero-role">
+            Étudiante Ingénieure <span class="gradient-text">IA &amp; Data</span>
+          </span>
+        </h1>
+
+        <!-- Présentation / Récit de vie -->
+        <p class="hero-bio">
+          Étudiante en cycle ingénieur à l'<strong>ESAIP</strong> (majeure Intelligence Artificielle &amp; Data), je
+          suis passionnée par la résolution de problèmes complexes et le pilotage d'équipe. Ayant grandi à l'étranger
+          (<strong>Thaïlande, Chine, Roumanie</strong>) et poursuivi mon parcours en Europe (<strong>Erasmus en Pologne,
+            stage en Slovénie</strong>), j'ai développé une grande agilité culturelle et une capacité d'adaptation
+          rapide. Mon ambition : allier ma double casquette technique et terrain pour piloter des projets innovants en
+          tant que <strong>Cheffe de projet Data/IA</strong> ou <strong>Ingénieure d'affaires</strong>.
+        </p>
+
+        <!-- Pastilles minimalistes du parcours international -->
+        <div class="travel-pills" aria-label="Parcours international">
+          <span class="pill">Thaïlande</span>
+          <span class="pill">Chine</span>
+          <span class="pill">Roumanie</span>
+          <span class="pill">Erasmus · Pologne</span>
+          <span class="pill">Stage · Slovénie</span>
+        </div>
+
+        <!-- Boutons d'action style Apple -->
+        <!-- ASTUCE : Placez votre fichier PDF dans le même dossier sous le nom "CV.pdf" -->
+        <div class="hero-actions">
+          <a href="CV.pdf" download class="btn-primary">Télécharger mon CV</a>
+          <a href="#experiences" class="btn-link">Découvrir mon parcours <span aria-hidden="true">›</span></a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2 : EXPÉRIENCES (GRILLE BENTO À 3 CARTES)
+         ========================================================= -->
+    <section id="experiences" class="section section-alt reveal">
+      <div class="container">
+
+        <div class="section-header">
+          <p class="eyebrow">Parcours</p>
+          <h2 class="section-title">Expériences.</h2>
+          <p class="section-subtitle">
+            Entre responsabilités associatives, autonomie sur le terrain à l'international et projets IA en préparation.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+
+          <!-- CARTE 1 : BDE (CLIQUABLE POUR AGRANDIR LE RÉCIT) -->
+          <article class="bento-card card-clickable" data-modal="modal-bde" tabindex="0" role="button"
+            aria-haspopup="dialog" aria-label="Ouvrir le récit détaillé : BDE Skyfowl ESAIP">
+            <span class="expand-badge" aria-hidden="true">+</span>
+            <div class="card-icon icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="3" />
+                <path d="M8 15v-3M12 15V9M16 15v-5" />
+              </svg>
+            </div>
+            <p class="card-kicker">2025 – 2026 · Associatif (~135h)</p>
+            <h3 class="card-title">Trésorière BDE Skyfowl (ESAIP)</h3>
+            <p class="card-desc">
+              Pilotage financier du bureau restreint et logistique d'événements étudiants jusqu'à 200 participants.
+            </p>
+            <ul class="clean-list">
+              <li>Pilotage d'un budget de <strong>70 k€</strong>, <strong>24 k€ de CA</strong> et <strong>5
+                  partenariats</strong></li>
+              <li>Événements jusqu'à <strong>200 participants</strong> (Gala géré sans tour-opérateur)</li>
+              <li>Semaine d'Inté à <strong>+322,64 €</strong> de bénéfice net &amp; WEI sous les <strong>100 €</strong>
+              </li>
+              <li>Suivi trésorerie (SumUp, HelloAsso), identité visuelle Canva et prévention</li>
+            </ul>
+            <span class="card-cta">Lire le récit complet <span aria-hidden="true">›</span></span>
+          </article>
+
+          <!-- CARTE 2 : STAGE EN SLOVÉNIE (CLIQUABLE POUR AGRANDIR LE RÉCIT) -->
+          <article class="bento-card card-clickable" data-modal="modal-slovenie" tabindex="0" role="button"
+            aria-haspopup="dialog" aria-label="Ouvrir le récit détaillé : Stage WWOOFing Ranč Okorn, Slovénie">
+            <span class="expand-badge" aria-hidden="true">+</span>
+            <div class="card-icon icon-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+              </svg>
+            </div>
+            <p class="card-kicker">Juillet – Août 2026 · Orle, Slovénie</p>
+            <h3 class="card-title">Stage WWOOFing — Ranč Okorn (Slovénie)</h3>
+            <p class="card-desc">
+              2 mois d'immersion entièrement en anglais dans un ranch équestre et pédagogique.
+            </p>
+            <ul class="clean-list">
+              <li>Gestion complète du ranch en autonomie pendant <strong>1 semaine</strong></li>
+              <li>Gestion de crise lors de la fuite des chevaux (rupture de clôture)</li>
+              <li>Démarche d'ingénieure : cadres en bois &amp; propositions d'automatisation low-cost</li>
+              <li>Soutien à l'encadrement des camps d'été pour enfants (rythme 8h–20h)</li>
+            </ul>
+            <span class="card-cta">Lire le récit complet <span aria-hidden="true">›</span></span>
+          </article>
+
+          <!-- CARTE 3 : PROJET IA & DATA (CARTE PRO SOMBRE FAÇON APPLE) -->
+          <article class="bento-card bento-card-dark">
+            <div class="card-icon icon-ai" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z" />
+              </svg>
+            </div>
+            <p class="card-kicker kicker-light">IA &amp; Data</p>
+            <h3 class="card-title">Projet IA &amp; Data</h3>
+            <p class="card-desc">
+              Nouveaux projets en Machine Learning, Deep Learning, Data Engineering et traitement d'image bientôt
+              disponibles ici.
+            </p>
+
+            <!-- Bannière "En cours de déploiement" façon Apple Intelligence -->
+            <div class="apple-loader" aria-label="En cours de déploiement : 68%">
+              <div class="loader-header">
+                <span>En cours de déploiement</span>
+                <span>68%</span>
+              </div>
+              <div class="loader-track">
+                <div class="loader-bar"></div>
+              </div>
+              <p class="loader-caption">Préparation des modèles et des jeux de données.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3 : COMPÉTENCES (3 COLONNES + ENCADRÉ PREUVES)
+         ========================================================= -->
+    <section id="competences" class="section reveal">
+      <div class="container">
+
+        <div class="section-header">
+          <p class="eyebrow">Savoir-faire</p>
+          <h2 class="section-title">Compétences.</h2>
+          <p class="section-subtitle">
+            Un équilibre entre maîtrise technique IA &amp; Data, gestion de projet et qualités relationnelles.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+
+          <!-- BLOC 1 : DATA & IA -->
+          <div class="skill-card">
+            <div class="skill-card-top">
+              <span class="dot dot-blue" aria-hidden="true"></span>
+              <h3 class="skill-title">Data &amp; IA</h3>
+            </div>
+            <ul class="tag-list">
+              <li class="tag">Python</li>
+              <li class="tag">Pandas</li>
+              <li class="tag">SQL</li>
+              <li class="tag">MATLAB</li>
+              <li class="tag">Machine Learning</li>
+              <li class="tag">Deep Learning</li>
+              <li class="tag">Traitement d'image</li>
+              <li class="tag">Data Engineering</li>
+              <li class="tag">Optimisation multicritère</li>
+            </ul>
+          </div>
+
+          <!-- BLOC 2 : DEV, SYSTÈMES & RÉSEAUX -->
+          <div class="skill-card">
+            <div class="skill-card-top">
+              <span class="dot dot-purple" aria-hidden="true"></span>
+              <h3 class="skill-title">Dev, Systèmes &amp; Réseaux</h3>
+            </div>
+            <ul class="tag-list">
+              <li class="tag">C</li>
+              <li class="tag">C++ / Java (POO)</li>
+              <li class="tag">HTML / CSS / JS</li>
+              <li class="tag">UML</li>
+              <li class="tag">Cisco (IPv4, VLAN, ACL, NAT)</li>
+              <li class="tag">TCP/IP</li>
+              <li class="tag">Cybersécurité</li>
+              <li class="tag">DevOps</li>
+              <li class="tag">Windows / Linux</li>
+            </ul>
+          </div>
+
+          <!-- BLOC 3 : GESTION & SOFT SKILLS -->
+          <div class="skill-card">
+            <div class="skill-card-top">
+              <span class="dot dot-pink" aria-hidden="true"></span>
+              <h3 class="skill-title">Gestion &amp; Soft Skills</h3>
+            </div>
+            <ul class="tag-list">
+              <li class="tag">Gestion de projet</li>
+              <li class="tag">Budget &amp; reporting</li>
+              <li class="tag">Négociation</li>
+              <li class="tag">Leadership</li>
+              <li class="tag">Résolution de problèmes</li>
+              <li class="tag">Canva</li>
+            </ul>
+          </div>
+
+          <!-- BLOC 4 : LANGUES & PREUVES -->
+          <div class="skill-card">
+            <div class="skill-card-top">
+              <span class="dot dot-green" aria-hidden="true"></span>
+              <h3 class="skill-title">Langues &amp; Preuves</h3>
+            </div>
+            <ul class="tag-list">
+              <li class="tag">Français (maternel)</li>
+              <li class="tag">Anglais (C1 — TOEIC 975)</li>
+              <li class="tag">Espagnol (B1)</li>
+              <li class="tag">Mandarin (B1)</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- Encadré cliquable des justificatifs & certifications -->
+        <div class="proof-box">
+          <div class="proof-header">
+            <svg class="proof-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M8.5 12.5l2.3 2.3 4.7-5" />
+            </svg>
+            <p>
+              <strong>Justificatifs &amp; Certifications vérifiés</strong>
+              <span class="proof-sub">(Attestation de stage Slovénie sur demande)</span>
+            </p>
+          </div>
+          <div class="proof-links">
+            <a href="documents/TOEIC-975-Elodie-BUN.pdf" target="_blank" rel="noopener" class="proof-link">
+              TOEIC C1 · 975/990 <span aria-hidden="true">↗</span>
+            </a>
+            <a href="documents/Certification-MATLAB-Onramp.pdf" target="_blank" rel="noopener" class="proof-link">
+              MATLAB Onramp (100 %) <span aria-hidden="true">↗</span>
+            </a>
+            <a href="documents/Attestation-Benevolat-BDE-Skyfowl.pdf" target="_blank" rel="noopener" class="proof-link">
+              Attestation BDE Skyfowl <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4 : PROJET PROFESSIONNEL (ANALYSE EN 2 PARTIES)
+         ========================================================= -->
+    <section id="projet-pro" class="section section-alt reveal">
+      <div class="container">
+
+        <div class="section-header">
+          <p class="eyebrow">Analyse &amp; Métier visé</p>
+          <h2 class="section-title">Projet Professionnel.</h2>
+          <p class="section-subtitle">
+            Objectif : <strong class="text-dark">Cheffe de Projet Data / IA ou Ingénieure d'Affaires (Sales
+              Tech)</strong>
+          </p>
+        </div>
+
+        <!-- Paragraphe d'introduction (le déclic entre technique et humain) -->
+        <div class="bento-card project-intro-card">
+          <p class="project-intro-text">
+            Si ma formation en majeure IA &amp; Data m'apporte la rigueur analytique et la maîtrise technique (Python,
+            C++, SQL, Machine Learning), mes expériences au BDE et en Slovénie ont agi comme un véritable déclic : je ne
+            souhaite pas m'enfermer dans un rôle purement technique. Je m'épanouis dans le contact humain, la
+            négociation, le pilotage de budget et la coordination d'équipes.
+          </p>
+        </div>
+
+        <div class="project-grid">
+
+          <!-- BLOC 1 : MES ATOUTS ACTUELS -->
+          <article class="bento-card project-card">
+            <p class="card-kicker kicker-blue">01 · Forces acquises</p>
+            <h3 class="card-title">Mes atouts actuels</h3>
+            <ul class="clean-list">
+              <li><strong>Double culture technique &amp; gestion :</strong> socle IA/Data allié aux budgets
+                prévisionnels, à la négociation prestataires et à la logistique.</li>
+              <li><strong>Leadership naturel :</strong> capacité à fédérer, arbitrer et coordonner des équipes sur le
+                terrain.</li>
+              <li><strong>Résistance au stress :</strong> sang-froid et prise de décision rapide sous pression.</li>
+              <li><strong>Aisance internationale :</strong> Anglais C1 (TOEIC 975) et forte agilité culturelle.</li>
+            </ul>
+          </article>
+
+          <!-- BLOC 2 : MES AXES DE DÉVELOPPEMENT -->
+          <article class="bento-card project-card">
+            <p class="card-kicker kicker-purple">02 · Axes de progression</p>
+            <h3 class="card-title">Mes axes de développement</h3>
+            <ul class="clean-list">
+              <li><strong>Stage en entreprise tech / data :</strong> concrétiser mon parcours dans un contexte
+                professionnel structuré.</li>
+              <li><strong>Méthodologies Agile / Scrum :</strong> approfondir les rituels produit et la gestion par
+                sprints.</li>
+              <li><strong>Pilotage Data de bout en bout :</strong> suivre un projet IA/Data du cadrage métier jusqu'à la
+                mise en production.</li>
+              <li><strong>Relation client B2B :</strong> développer l'approche commerciale et l'accompagnement
+                d'interlocuteurs métiers.</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FICHES AGRANDIES DES EXPÉRIENCES (MODALES STYLE APPLE)
+       S'ouvrent quand on clique sur une carte Expérience
+       ========================================================= -->
+
+  <!-- MODALE 1 : BDE SKYFOWL (ESAIP) -->
+  <div id="modal-bde" class="exp-modal" role="dialog" aria-modal="true" aria-labelledby="modal-bde-title"
+    aria-hidden="true">
+    <div class="exp-modal-dialog">
+      <button type="button" class="modal-close" aria-label="Fermer la fenêtre">&times;</button>
+
+      <div class="modal-header">
+        <div class="card-icon icon-blue" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="3" />
+            <path d="M8 15v-3M12 15V9M16 15v-5" />
+          </svg>
+        </div>
+        <p class="modal-meta">2025 – 2026 &nbsp;|&nbsp; Engagement associatif (~135 heures)</p>
+        <h3 id="modal-bde-title" class="modal-title">Trésorière &amp; Responsable Logistique — BDE Skyfowl (ESAIP)</h3>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-block">
+          <h4 class="modal-subtitle">Le contexte &amp; mes missions</h4>
+          <p>
+            Membre du bureau restreint (6 élus) du Bureau des Étudiants de l'ESAIP, j'ai assuré la gestion financière
+            quotidienne de l'association tout en m'impliquant activement sur le terrain pour l'organisation d'événements
+            majeurs (Semaine d'Intégration, Week-end d'Intégration de 3 jours, Gala de Noël).
+          </p>
+          <ul class="clean-list modal-list">
+            <li>
+              <strong>Pilotage financier :</strong> Élaboration de budgets prévisionnels (y compris en gestion de
+              crise), suivi de trésorerie (SumUp, HelloAsso, espèces) et arbitrage budgétaire (validation ou refus de
+              projets).
+            </li>
+            <li>
+              <strong>Logistique &amp; Négociation :</strong> Coordination de prestataires indépendants sans
+              tour-opérateur pour le Gala (traiteur, salle, photobooth, vaisselle), gestion des transports (cars,
+              mini-vans) et approvisionnement en gros.
+            </li>
+            <li>
+              <strong>Terrain &amp; Inclusivité :</strong> Préparation culinaire de menus inclusifs (halal/végétarien),
+              encadrement d'équipe et dispositifs de sécurité et de prévention.
+            </li>
+          </ul>
+        </div>
+
+        <div class="modal-block">
+          <h4 class="modal-subtitle">Résultats clés</h4>
+          <div class="modal-kpi-grid">
+            <div class="kpi-box">
+              <span class="kpi-value">70 k€ &amp; 24 k€ CA</span>
+              <p>Pilotage d'un budget annuel de 70 k€ et de 24 k€ de chiffre d'affaires, appuyés par 5 partenariats
+                négociés.</p>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-value">200 participants</span>
+              <p>Organisation d'événements d'envergure jusqu'à 200 étudiants (dont le Gala de Noël entièrement géré sans
+                tour-opérateur).</p>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-value">+322,64 €</span>
+              <p>de bénéfice net dégagé dès la Semaine d'Intégration, contribuant à résorber le déficit hérité du mandat
+                précédent.</p>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-value">&lt; 100 €</span>
+              <p>Maintien du tarif du WEI sous la barre des 100 € par étudiant (et des repas campus sous les 5 €) tout
+                en garantissant la sécurité et la cohésion des promotions.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-analysis">
+          <h4 class="modal-subtitle">Mon analyse</h4>
+          <p>
+            Le plus grand défi a été d'endosser le rôle de décideuse financière : savoir dire non à certains projets
+            pour préserver l'équilibre budgétaire, tout en restant diplomate pour maintenir la motivation du groupe.
+            Cette expérience m'a prouvé que ma force réside dans la gestion de projet sous pression, la négociation et
+            le leadership sur le terrain.
+          </p>
+        </div>
+
+        <div class="modal-doc-action">
+          <a href="documents/Attestation-Benevolat-BDE-Skyfowl.pdf" target="_blank" rel="noopener" class="proof-link">
+            Voir l'attestation officielle de bénévolat (PDF) <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 2 : STAGE WWOOFING RANČ OKORN (SLOVÉNIE) -->
+  <div id="modal-slovenie" class="exp-modal" role="dialog" aria-modal="true" aria-labelledby="modal-slovenie-title"
+    aria-hidden="true">
+    <div class="exp-modal-dialog">
+      <button type="button" class="modal-close" aria-label="Fermer la fenêtre">&times;</button>
+
+      <div class="modal-header">
+        <div class="card-icon icon-green" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+          </svg>
+        </div>
+        <p class="modal-meta">Juillet – Août 2026 (2 mois) &nbsp;|&nbsp; Orle, Slovénie</p>
+        <h3 id="modal-slovenie-title" class="modal-title">Stage en immersion internationale (WWOOFing) — Ranč Okorn,
+          Slovénie</h3>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-block">
+          <h4 class="modal-subtitle">Le contexte &amp; mes missions</h4>
+          <p>
+            Pour mon stage de 3e année, j'ai choisi de sortir de ma zone de confort en rejoignant une exploitation
+            équestre et pédagogique slovène à taille humaine. Sur un rythme soutenu (8h–20h) et entièrement en anglais,
+            j'ai assuré la logistique quotidienne du domaine : soins spécifiques aux animaux, entretien des
+            infrastructures, préparation des stocks pour l'hiver (bois, foin) et soutien à l'encadrement des camps d'été
+            pour enfants.
+          </p>
+        </div>
+
+        <div class="modal-block">
+          <h4 class="modal-subtitle">Défi majeur &amp; Démarche d'ingénieure</h4>
+          <ul class="clean-list modal-list">
+            <li>
+              <strong>Gestion en autonomie totale :</strong> Pendant une semaine complète, j'ai assuré en binôme la
+              continuité du ranch en l'absence des gérants. J'ai notamment géré une situation d'urgence (rupture de
+              clôture et fuite des chevaux) avec calme et réactivité pour sécuriser le site.
+            </li>
+            <li>
+              <strong>Résolution de problèmes :</strong> Confrontée à la pénibilité du terrain en pente, à une canicule
+              dépassant les 36 °C et à des ressources limitées, j'ai mené une analyse des risques et conçu des
+              améliorations concrètes : fabrication de cadres en bois renforcés pour stabiliser un mur de bûches, et
+              propositions d'automatisation low-cost (arrosage goutte-à-goutte sur eau de pluie, distribution de foin
+              par gravité, tableau de tâches visuel pour lever la barrière de la langue).
+            </li>
+          </ul>
+        </div>
+
+        <div class="modal-analysis">
+          <h4 class="modal-subtitle">Mon analyse</h4>
+          <p>
+            Au-delà du choc matériel initial, cette immersion a forgé ma résilience, mon endurance mentale et ma
+            capacité à communiquer efficacement dans un environnement multiculturel. Elle a confirmé mon goût pour la
+            prise de responsabilités et la gestion opérationnelle.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PIED DE PAGE MINIMALISTE STYLE APPLE
+       ========================================================= -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>Elodie BUN — Carnet de compétences IA &amp; Data.</p>
+      <p>
+        <!-- ASTUCE : Remplacez ou complétez par vos liens LinkedIn, GitHub ou votre email -->
+        Recherche d'un stage de 2 mois en IA &amp; Data (Juillet – Août 2027)
+      </p>
+    </div>
+  </footer>
+
+  <!-- Lien vers notre fichier JavaScript -->
+  <script src="script.js"></script>
+</body>
+
+</html>
